@@ -1,0 +1,34 @@
+name: Cloud DevOps Portfolio Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Portfolio
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Portfolio Files
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          echo "All portfolio files are present!"
+
+      - name: Pipeline Success
+        run: echo "Portfolio validation completed successfully!"
